@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Mommy 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap');
+
+        :root {
+            /* Luxury Dusty Rose & Soft Pink Palette */
+            --bg-gradient-1: #fdfbfb;
+            --bg-gradient-2: #ebedee;
+            --dusty-rose: #d6a3a9;
+            --deep-rose: #9c5b65;
+            --gold: #c5a059;
+            --text-dark: #4a3b3c;
+        }
+
+        * { box-sizing: border-box; }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            font-family: 'Cormorant Garamond', serif;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+            /* Elegant Soft Pink Mesh-like Gradient */
+            background: radial-gradient(circle at 50% 0%, #fae6e8 0%, #f2d5d9 50%, #e8c5c9 100%);
+            color: var(--text-dark);
+        }
+
+        /* Ambient floating particles for aesthetic feel */
+        .sparkle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            box-shadow: 0 0 10px rgba(255,255,255,0.8);
+            animation: floatUp 8s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* --- STAGE 1: The Heart Button --- */
+        #heart-stage {
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .heart-btn {
+            width: 80px; height: 80px;
+            background: transparent;
+            border: none; cursor: pointer;
+            outline: none; position: relative;
+            animation: gentlePulse 2s infinite alternate;
+        }
+
+        .heart-btn svg {
+            width: 100%; height: 100%;
+            fill: var(--deep-rose);
+            filter: drop-shadow(0 10px 15px rgba(156, 91, 101, 0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .heart-btn:hover svg {
+            transform: scale(1.1);
+            fill: var(--gold);
+        }
+
+        .hint-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem; letter-spacing: 4px;
+            text-transform: uppercase; margin-top: 30px;
+            color: var(--deep-rose); opacity: 0.8;
+        }
+
+        @keyframes gentlePulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+
+        /* --- STAGE 2: The Hidden Message (Glassmorphism) --- */
+        #message-stage {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            padding: 50px 40px;
+            max-width: 450px; width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        /* Subtle gold accent line */
+        .glass-card::before {
+            content: ''; position: absolute;
+            top: 0; left: 50%; transform: translateX(-50%);
+            width: 60px; height: 3px;
+            background: var(--gold); border-radius: 0 0 5px 5px;
+        }
+
+        h1 {
+            font-size: 2.2rem; margin: 0 0 15px 0;
+            color: var(--deep-rose); font-weight: 600;
+        }
+
+        p {
+            font-size: 1.2rem; line-height: 1.7;
+            margin-bottom: 25px; color: var(--text-dark);
+        }
+
+        .vietnamese-text {
+            font-size: 1.4rem; font-style: italic;
+            color: var(--gold); font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .signature {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem; letter-spacing: 3px;
+            text-transform: uppercase; margin-top: 40px;
+            color: var(--deep-rose); opacity: 0.7;
+        }
+
+        /* Reveal Classes */
+        .fade-out { opacity: 0 !important; transform: scale(0.8) !important; pointer-events: none; }
+        .fade-in { display: block !important; opacity: 1 !important; transform: translateY(0) !important; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="heart-stage">
+            <button class="heart-btn" onclick="openHeart()">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </button>
+            <div class="hint-text">Touch to open my heart</div>
+        </div>
+
+        <div id="message-stage">
+            <div class="glass-card">
+                <h1>For My Mommy</h1>
+                <p>There is no special occasion today. I just woke up, thought of you, and realized how incredibly lucky I am to have you in my life.</p>
+                
+                <div class="vietnamese-text">
+                    "Không có dịp gì đặc biệt cả, anh chỉ muốn nói là anh yêu em vô cùng, Mommy của anh."
+                </div>
+                
+                <div class="signature">Yours, always & forever</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create aesthetic floating sparkles
+        function createSparkles() {
+            for (let i = 0; i < 25; i++) {
+                let sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.width = Math.random() * 4 + 2 + 'px';
+                sparkle.style.height = sparkle.style.width;
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.animationDelay = Math.random() * 5 + 's';
+                sparkle.style.animationDuration = Math.random() * 5 + 5 + 's';
+                document.body.appendChild(sparkle);
+            }
+        }
+        createSparkles();
+
+        // Reveal Logic
+        function openHeart() {
+            const heartStage = document.getElementById('heart-stage');
+            const messageStage = document.getElementById('message-stage');
+
+            heartStage.classList.add('fade-out');
+            
+            setTimeout(() => {
+                heartStage.style.display = 'none';
+                messageStage.style.display = 'block';
+                // Trigger reflow to ensure animation runs
+                void messageStage.offsetWidth;
+                messageStage.classList.add('fade-in');
+            }, 800); // Waits for the heart to fade out smoothly
+        }
+    </script>
+</body>
+</html>
